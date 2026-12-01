@@ -4158,7 +4158,6 @@ html.mt-beta.mt-b2 body #mealForm .mf-ue2{ background:#fff; margin:0 !important;
     <div class="prog-card">
       <div class="prog-head"><span>Progression</span><button class="prog-x" onclick="closeProg()" aria-label="Fermer">✕</button></div>
       <div class="prog-mode"><b>Programme</b><div class="pm-seg" id="progSeg"><button type="button" data-p="1" onclick="setProgNo(1)">Programme 1</button><button type="button" data-p="2" onclick="setProgNo(2)">Programme 2</button></div></div>
-      <div class="prog-mode"><b>Affichage des exos</b><div class="pm-seg"><button type="button" data-m="normal" onclick="setWMode('normal')">Normal</button><button type="button" data-m="tab" onclick="setWMode('tab')">Bêta</button><button type="button" data-m="tab2" onclick="setWMode('tab2')">Bêta 2</button></div></div>
       <div class="prog-mode"><b>Navigation Workout / Meal</b><div class="pm-seg" id="navModeSeg"><button type="button" data-n="btn" onclick="setNavMode('btn')">Bouton</button><button type="button" data-n="slide" onclick="setNavMode('slide')">Slide</button></div></div>
       <div class="prog-mode"><b>Après la pause : exo suivant</b><div class="pm-seg" id="autoNextSeg"><button type="button" data-a="on" onclick="setAutoNext('on')">Oui</button><button type="button" data-a="off" onclick="setAutoNext('off')">Non</button></div></div>
       <div class="prog-sec first"><span>Mes exercices</span><span class="wt-saved" id="wtSaved">✓ Enregistré</span></div>
@@ -4823,7 +4822,7 @@ const EX_ELEVB = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwM
   }
 
   // ---------- inline detail ----------
-  try{ if(!localStorage.getItem('bb9-wmode-b1')){ if(localStorage.getItem('bb9-wmode')!=='tab2') localStorage.setItem('bb9-wmode','tab'); localStorage.setItem('bb9-wmode-b1','1'); } }catch(e){} /* 19/11 : Bêta enregistré pour tout le monde (une seule fois, chacun peut revenir en Normal) */ window.__betaFlag = (()=>{ try{ return localStorage.getItem('bb9-wmode')!=='normal'; }catch(e){ return true; } })(); /* Bêta par défaut */ window.__beta2Flag = (()=>{ try{ return localStorage.getItem('bb9-wmode')==='tab2'; }catch(e){ return false; } })(); /* Bêta 2 = Bêta 1 + body.beta2 */ window.__tabMode = false; /* Bêta = copie conforme du mode Normal */
+  try{ localStorage.setItem('bb9-wmode','tab'); }catch(e){} /* 01/12 : modes Normal et Bêta 2 supprimés, Bêta pour tout le monde */ /* 19/11 : Bêta enregistré pour tout le monde (une seule fois, chacun peut revenir en Normal) */ window.__betaFlag = (()=>{ try{ return localStorage.getItem('bb9-wmode')!=='normal'; }catch(e){ return true; } })(); /* Bêta par défaut */ window.__beta2Flag = (()=>{ try{ return localStorage.getItem('bb9-wmode')==='tab2'; }catch(e){ return false; } })(); /* Bêta 2 = Bêta 1 + body.beta2 */ window.__tabMode = false; /* Bêta = copie conforme du mode Normal */
   window.__tabSel = {};
   window.__tabLayout = (()=>{ try{ return 'list'; }catch(e){ return 'list'; } })();
   function showDetail(key){
@@ -5658,7 +5657,7 @@ document.addEventListener('click', function(e){
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="mbkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 01/12 · 09 h 50</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 01/12 · 15 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>

@@ -2964,6 +2964,10 @@ html body.wsoft .date-strip .dn-lab .sd-w, html body.wsoft .date-strip .dn-lab .
 html body.wsoft .page-header .top-duo:not(#z){ display:none !important; }
 /* barre du bas : Meal tout à droite */
 html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill #navMeal:not(#z){ order:9 !important; }
+
+/* « Aujourd’hui » au-dessus de la date */
+html body.wsoft .date-strip .dn-lab:not(#z):not(#y){ flex-wrap:wrap !important; row-gap:0 !important; }
+html body.wsoft .date-strip .dn-lab .sd-t{ flex:0 0 100%; order:-1; text-align:center; font-style:normal; font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--sf-ac); margin-bottom:2px; }
 </style>
 <style id="progsCss">.prog-mode:has(#progSeg){flex-direction:column !important;align-items:stretch !important;gap:10px !important}#progSeg{width:100% !important;display:flex !important}#progSeg button{flex:1 1 0 !important;white-space:nowrap !important}.prog-mode:has([data-m="tab2"]){flex-direction:column !important;align-items:stretch !important;gap:10px !important}.prog-mode:has([data-m="tab2"]) .pm-seg{width:100% !important;display:flex !important}.prog-mode:has([data-m="tab2"]) .pm-seg button{flex:1 1 0 !important;white-space:nowrap !important}</style>
 <style id="beta2Design">
@@ -5777,7 +5781,7 @@ document.addEventListener('click', function(e){
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="mbkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 25</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 30</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -8677,7 +8681,7 @@ function BBXClear(){   // vide seulement le cache de l'app : les données et les
     var orig=l.getAttribute('data-orig'); if(orig==null){ orig=l.textContent.trim(); l.setAttribute('data-orig',orig); }
     var now=new Date(), d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     if(!/^aujourd/i.test(orig)){ var w=JN.indexOf(orig.toLowerCase().split(/\s+/)[0]); if(w>=0){ var cur=(d.getDay()+6)%7, tgt=(w+6)%7; d.setDate(d.getDate()+(tgt-cur)); } }
-    var html='<span class="sd-w">'+JN[d.getDay()].charAt(0).toUpperCase()+JN[d.getDay()].slice(1)+'</span><b class="sd-n">'+d.getDate()+'</b><span class="sd-m">'+MN[d.getMonth()]+'</span>';
+    var html=(/^aujourd/i.test(orig)?'<i class="sd-t">Aujourd’hui</i>':'')+'<span class="sd-w">'+JN[d.getDay()].charAt(0).toUpperCase()+JN[d.getDay()].slice(1)+'</span><b class="sd-n">'+d.getDate()+'</b><span class="sd-m">'+MN[d.getMonth()]+'</span>';
     if(l.innerHTML!==html) l.innerHTML=html; }
   var mo=new MutationObserver(function(){ clearTimeout(mo.t); mo.t=setTimeout(upd,20); });
   function go(){ var b=document.getElementById('dateStrip'); if(b) mo.observe(b,{childList:true,subtree:false}); new MutationObserver(function(){ upd(); }).observe(document.body,{attributes:true,attributeFilter:['class']}); upd(); }

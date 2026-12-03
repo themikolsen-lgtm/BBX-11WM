@@ -2960,14 +2960,17 @@ html body.wsoft .date-strip .dn-lab::before, html body.wsoft .date-strip .dn-lab
 html body.wsoft .date-strip .dn-lab .sd-n{ font-family:'Outfit',system-ui,sans-serif; font-size:44px; font-weight:800; line-height:1; letter-spacing:-.03em; color:var(--sf-ink); }
 html body.wsoft .date-strip .dn-lab .sd-w, html body.wsoft .date-strip .dn-lab .sd-m{ color:var(--sf-sub); font-weight:700; }
 @media (max-width:370px){ html body.wsoft .date-strip .dn-lab:not(#z){ font-size:16px !important; gap:5px !important; } html body.wsoft .date-strip .dn-lab .sd-n{ font-size:36px; } }
-/* boutons Suivi et Chrono du haut retirés (ils sont dans la barre d'onglets) */
-html body.wsoft .page-header .top-duo:not(#z){ display:none !important; }
 /* barre du bas : Meal tout à droite */
 html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill #navMeal:not(#z){ order:9 !important; }
 
 /* « Aujourd’hui » au-dessus de la date */
 html body.wsoft .date-strip .dn-lab:not(#z):not(#y){ flex-wrap:wrap !important; row-gap:0 !important; }
 html body.wsoft .date-strip .dn-lab .sd-t{ flex:0 0 100%; order:-1; text-align:center; font-style:normal; font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--sf-ac); margin-bottom:2px; }
+
+/* barre du bas : Sport · Progrès · Chrono dans la barre en verre, Meal dans une bulle séparée alignée à droite */
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill:not(#z):not(#y){ left:16px !important; right:16px !important; transform:none !important; width:auto !important; justify-content:flex-start !important; background:transparent !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; border:0 !important; box-shadow:none !important; padding:6px !important; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:calc(3 * 74px + 2 * 2px + 12px); border-radius:999px; background:rgba(255,255,255,.58); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); border:1px solid rgba(255,255,255,.75); box-sizing:border-box; box-shadow:0 18px 40px -16px rgba(70,50,150,.45),0 1px 0 rgba(255,255,255,.8) inset; z-index:-1; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill #navMeal:not(#z):not(#y){ margin:-6px -6px -6px auto !important; width:66px !important; height:66px !important; border-radius:50% !important; background:rgba(255,255,255,.62) !important; -webkit-backdrop-filter:blur(22px) saturate(1.7) !important; backdrop-filter:blur(22px) saturate(1.7) !important; border:1px solid rgba(255,255,255,.8) !important; box-shadow:0 18px 40px -16px rgba(70,50,150,.45),0 1px 0 rgba(255,255,255,.8) inset !important; color:var(--sf-ac) !important; }
 </style>
 <style id="progsCss">.prog-mode:has(#progSeg){flex-direction:column !important;align-items:stretch !important;gap:10px !important}#progSeg{width:100% !important;display:flex !important}#progSeg button{flex:1 1 0 !important;white-space:nowrap !important}.prog-mode:has([data-m="tab2"]){flex-direction:column !important;align-items:stretch !important;gap:10px !important}.prog-mode:has([data-m="tab2"]) .pm-seg{width:100% !important;display:flex !important}.prog-mode:has([data-m="tab2"]) .pm-seg button{flex:1 1 0 !important;white-space:nowrap !important}</style>
 <style id="beta2Design">
@@ -5781,7 +5784,7 @@ document.addEventListener('click', function(e){
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="mbkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 30</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 40</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>

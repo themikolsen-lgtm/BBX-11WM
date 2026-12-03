@@ -2983,6 +2983,11 @@ html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run butto
 html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-live .wl-x{ font-style:normal; font-size:12px; font-weight:700; color:var(--sf-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
 html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-live .wl-bar{ display:block; height:5px; border-radius:99px; background:var(--sf-soft); overflow:hidden; margin-bottom:9px; }
 html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-live .wl-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--sf-ac2),var(--sf-ac)); transition:width .25s linear; }
+/* barre du bas supprimée : il ne reste que la bulle Meal à droite */
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill::before{ display:none !important; content:none !important; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill :is(#navSport,button.ws-tab,button.ws-live):not(#z):not(#y):not(#x):not(#w){ display:none !important; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill:not(#z):not(#y):not(#x){ left:auto !important; pointer-events:none; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill #navMeal{ pointer-events:auto; }
 </style>
 <style id="progsCss">.prog-mode:has(#progSeg){flex-direction:column !important;align-items:stretch !important;gap:10px !important}#progSeg{width:100% !important;display:flex !important}#progSeg button{flex:1 1 0 !important;white-space:nowrap !important}.prog-mode:has([data-m="tab2"]){flex-direction:column !important;align-items:stretch !important;gap:10px !important}.prog-mode:has([data-m="tab2"]) .pm-seg{width:100% !important;display:flex !important}.prog-mode:has([data-m="tab2"]) .pm-seg button{flex:1 1 0 !important;white-space:nowrap !important}</style>
 <style id="beta2Design">
@@ -5796,7 +5801,7 @@ document.addEventListener('click', function(e){
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="mbkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 50</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 11 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>

@@ -5845,7 +5845,7 @@ document.addEventListener('click', function(e){
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="mbkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 14 h 00</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 20 h 15</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -6054,7 +6054,9 @@ function fEmo(name,cur){
     saveHist();
   }
   try{ const x=JSON.parse(localStorage.getItem(SK)||'null'); if(x) S=Object.assign(S,x); }catch(e){}
-  if(S.day!==today()){ S.d={}; S.day=today(); }   // les coches repartent à zéro chaque jour
+  /* nouveau jour : les repas repartent vides (la veille reste dans le Suivi / historique) */
+  function newDayClear(){ MEALS.forEach(m=>{ if(Array.isArray(m[2])) m[2]=[]; }); S.w={}; S.d={}; S.day=today(); try{ localStorage.setItem('bb9-mealdef',JSON.stringify(MEALS)); }catch(e){} }
+  if(S.day!==today()){ newDayClear(); try{ localStorage.setItem(SK,JSON.stringify(S)); }catch(e){} }
   const save=()=>{ try{ localStorage.setItem(SK,JSON.stringify(S)); }catch(e){} };
   // mode de comptage : 'chk' = avec cases à cocher (historique) · 'auto' = sans case, tout produit présent est compté
   let MODE='chk'; try{ const mv=localStorage.getItem('bb9-cmode'); if(mv==='chk'||mv==='auto'||mv==='fab') MODE=mv; }catch(e){}
@@ -8497,7 +8499,7 @@ function fEmo(name,cur){
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden){ hiddenAt=Date.now(); releaseCam(); return; }
     if(hiddenAt && Date.now()-hiddenAt>120000 && viewOff===0){ setTimeout(focusMeal,80); }
-    if(S.day!==today()){ S.d={}; S.day=today(); save(); build(); calc(); }
+    if(S.day!==today()){ newDayClear(); save(); build(); calc(); }
     autoView();
   });
 })();

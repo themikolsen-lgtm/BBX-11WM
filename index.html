@@ -2971,6 +2971,18 @@ html body.wsoft .date-strip .dn-lab .sd-t{ flex:0 0 100%; order:-1; text-align:c
 html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill:not(#z):not(#y){ left:16px !important; right:16px !important; transform:none !important; width:auto !important; justify-content:flex-start !important; background:transparent !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; border:0 !important; box-shadow:none !important; padding:6px !important; }
 html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:calc(3 * 74px + 2 * 2px + 12px); border-radius:999px; background:rgba(255,255,255,.58); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); border:1px solid rgba(255,255,255,.75); box-sizing:border-box; box-shadow:0 18px 40px -16px rgba(70,50,150,.45),0 1px 0 rgba(255,255,255,.8) inset; z-index:-1; }
 html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill #navMeal:not(#z):not(#y){ margin:-6px -6px -6px auto !important; width:66px !important; height:66px !important; border-radius:50% !important; background:rgba(255,255,255,.62) !important; -webkit-backdrop-filter:blur(22px) saturate(1.7) !important; backdrop-filter:blur(22px) saturate(1.7) !important; border:1px solid rgba(255,255,255,.8) !important; box-shadow:0 18px 40px -16px rgba(70,50,150,.45),0 1px 0 rgba(255,255,255,.8) inset !important; color:var(--sf-ac) !important; }
+
+/* repos en cours : la barre affiche le chrono */
+html body .nav-pill button.ws-live:not(#z){ display:none !important; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-tab:not(#z):not(#y):not(#x), html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run #navSport:not(#z):not(#y){ display:none !important; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-live:not(#z):not(#y){ display:grid !important; grid-template-columns:auto 1fr; grid-template-rows:1fr auto; align-items:center; column-gap:10px; width:calc(3 * 74px + 2 * 2px) !important; height:54px !important; padding:0 16px !important; border-radius:999px !important; background:#fff !important; color:var(--sf-ink) !important; box-shadow:0 6px 16px -8px rgba(92,72,180,.5) !important; text-transform:none !important; font-size:inherit !important; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-live svg{ grid-row:1 / span 2; width:24px !important; height:24px !important; stroke:var(--sf-ac) !important; fill:none; stroke-width:2; animation:wlPulse 1.4s ease-in-out infinite; }
+@keyframes wlPulse{0%,100%{opacity:1}50%{opacity:.45}}
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-live .wl-t{ display:flex; align-items:baseline; gap:8px; min-width:0; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-live .wl-n{ font-family:'Outfit',system-ui,sans-serif; font-size:24px; font-weight:800; letter-spacing:-.02em; color:var(--sf-ink); font-variant-numeric:tabular-nums; line-height:1; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-live .wl-x{ font-style:normal; font-size:12px; font-weight:700; color:var(--sf-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-live .wl-bar{ display:block; height:5px; border-radius:99px; background:var(--sf-soft); overflow:hidden; margin-bottom:9px; }
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill.ws-run button.ws-live .wl-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--sf-ac2),var(--sf-ac)); transition:width .25s linear; }
 </style>
 <style id="progsCss">.prog-mode:has(#progSeg){flex-direction:column !important;align-items:stretch !important;gap:10px !important}#progSeg{width:100% !important;display:flex !important}#progSeg button{flex:1 1 0 !important;white-space:nowrap !important}.prog-mode:has([data-m="tab2"]){flex-direction:column !important;align-items:stretch !important;gap:10px !important}.prog-mode:has([data-m="tab2"]) .pm-seg{width:100% !important;display:flex !important}.prog-mode:has([data-m="tab2"]) .pm-seg button{flex:1 1 0 !important;white-space:nowrap !important}</style>
 <style id="beta2Design">
@@ -5784,7 +5796,7 @@ document.addEventListener('click', function(e){
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="mbkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 40</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 50</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
@@ -5875,6 +5887,7 @@ window.BBXBk=(function(){
 <div class="nav-pill" role="tablist" aria-label="Navigation">
   <button id="navSport" class="on" onclick="BBXNav.set('sport')" role="tab" aria-label="Sport"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Sport</button>
   <button id="navMeal" onclick="BBXNav.set('meal')" role="tab" aria-label="Meal"><svg viewBox="0 0 24 24"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1.2-3.5 3.7-3.5 7v3H17"/></svg>Meal</button>
+  <button class="ws-live" type="button" aria-label="Chrono en cours"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5v3.5"/></svg><span class="wl-t"><b class="wl-n">0:00</b><i class="wl-x"></i></span><span class="wl-bar"><i></i></span></button>
   <button class="ws-tab" onclick="openProg('rep')" aria-label="Progrès"><svg viewBox="0 0 24 24"><path d="M5 20V9M9.7 20V4M14.3 20V8M19 20V13"/></svg>Progrès</button>
   <button class="ws-tab" onclick="document.getElementById('tbBubble').click()" aria-label="Minuteur"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5v3.5"/></svg>Chrono</button>
 </div>
@@ -8678,6 +8691,12 @@ function BBXClear(){   // vide seulement le cache de l'app : les données et les
   });
 })();
 </script>
+<script id="softLive">(function(){ var tm=null;
+  function tick(){ var np=document.querySelector('.nav-pill'); if(!np) return; var on=document.body.classList.contains('wsoft'); var r=on&&document.querySelector('#inlineDetail .ex-row.resting'); var L=r&&r.querySelector('.rt-left');
+    if(!L){ np.classList.remove('ws-run'); return; }
+    np.classList.add('ws-run'); var b=np.querySelector('.ws-live'); b.querySelector('.wl-n').textContent=L.textContent.trim(); var nm=r.querySelector('.ex-name'); b.querySelector('.wl-x').textContent=nm?nm.textContent.trim():''; var bi=r.querySelector('.rt-bar i'); b.querySelector('.wl-bar i').style.width=bi?bi.style.width:'0%'; }
+  function go(){ var b=document.querySelector('.nav-pill .ws-live'); if(b) b.addEventListener('click',function(){ var r=document.querySelector('#inlineDetail .ex-row.resting'); if(r) r.scrollIntoView({behavior:'smooth',block:'center'}); }); setInterval(tick,250); tick(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); })();</script>
 <script id="softTitle">(function(){ var JN=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'], MN=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   function upd(){ var l=document.querySelector('#dateStrip .dn-lab'); if(!l) return; var soft=document.body.classList.contains('wsoft');
     if(!soft){ if(l.hasAttribute('data-orig')){ l.textContent=l.getAttribute('data-orig'); l.removeAttribute('data-orig'); } return; }

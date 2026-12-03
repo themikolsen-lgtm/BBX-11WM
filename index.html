@@ -2854,7 +2854,7 @@ html body.wsoft .phone-shell, html body.wsoft .screens{ background:var(--sf-bg) 
 html body.wsoft .phone-shell::before{ display:none !important; }
 html body.wsoft.beta .top-sticky::before{ background:linear-gradient(to bottom,rgba(243,240,251,.96) 0%,rgba(243,240,251,.86) 62%,rgba(243,240,251,0) 100%) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
 /* en-tête : logo foncé, boutons en pastille blanche */
-html body.wsoft .page-header .wk-brand img.app-logo{ filter:invert(1) hue-rotate(180deg) saturate(1.2) !important; }
+html body.wsoft .page-header .wk-brand img.app-logo{ filter:brightness(0) !important; }
 html body.wsoft .page-header .wk-ver{ color:var(--sf-ac) !important; }
 html body.wsoft .top-duo{ background:var(--sf-card) !important; border:0 !important; box-shadow:var(--sf-sh) !important; }
 html body.wsoft .top-duo button, html body.wsoft .top-duo button svg{ color:#4B4470 !important; stroke:#4B4470 !important; }
@@ -5777,7 +5777,7 @@ document.addEventListener('click', function(e){
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="mbkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 20</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 25</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>

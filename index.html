@@ -2960,6 +2960,10 @@ html body.wsoft .date-strip .dn-lab::before, html body.wsoft .date-strip .dn-lab
 html body.wsoft .date-strip .dn-lab .sd-n{ font-family:'Outfit',system-ui,sans-serif; font-size:44px; font-weight:800; line-height:1; letter-spacing:-.03em; color:var(--sf-ink); }
 html body.wsoft .date-strip .dn-lab .sd-w, html body.wsoft .date-strip .dn-lab .sd-m{ color:var(--sf-sub); font-weight:700; }
 @media (max-width:370px){ html body.wsoft .date-strip .dn-lab:not(#z){ font-size:16px !important; gap:5px !important; } html body.wsoft .date-strip .dn-lab .sd-n{ font-size:36px; } }
+/* boutons Suivi et Chrono du haut retirés (ils sont dans la barre d'onglets) */
+html body.wsoft .page-header .top-duo:not(#z){ display:none !important; }
+/* barre du bas : Meal tout à droite */
+html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill #navMeal:not(#z){ order:9 !important; }
 </style>
 <style id="progsCss">.prog-mode:has(#progSeg){flex-direction:column !important;align-items:stretch !important;gap:10px !important}#progSeg{width:100% !important;display:flex !important}#progSeg button{flex:1 1 0 !important;white-space:nowrap !important}.prog-mode:has([data-m="tab2"]){flex-direction:column !important;align-items:stretch !important;gap:10px !important}.prog-mode:has([data-m="tab2"]) .pm-seg{width:100% !important;display:flex !important}.prog-mode:has([data-m="tab2"]) .pm-seg button{flex:1 1 0 !important;white-space:nowrap !important}</style>
 <style id="beta2Design">
@@ -5773,7 +5777,7 @@ document.addEventListener('click', function(e){
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="mbkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 15</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 20</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>

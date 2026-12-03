@@ -2949,6 +2949,10 @@ html body.wsoft .tb-panel .tb-go, html body.wsoft .tb-panel .tb-go *{ color:#fff
 html body.wsoft .tb-panel .tb-go{ border-radius:999px !important; }
 html body.wsoft:not(.nav-slide):not(:has(#mealView.show)) .nav-pill button:not(#z){ text-transform:none !important; font-size:11.5px !important; }
 html body.wsoft .tb-panel #tbGo:not(#z){ background:linear-gradient(145deg,var(--sf-ac2),var(--sf-ac)) !important; color:#fff !important; border:0 !important; border-radius:999px !important; box-shadow:0 8px 18px -8px rgba(124,108,242,.7) !important; }
+/* bouton ▶ : même forme qu'en Bêta (bande à droite, bord gauche en biais), en violet */
+html body.wsoft.beta #inlineDetail .ex-action:not(#z){ display:flex !important; align-items:stretch !important; justify-content:stretch !important; align-self:stretch !important; padding:0 !important; margin:0 !important; }
+html body.wsoft.beta #inlineDetail .ex-action>*:not(#z){ border-radius:0 30px 30px 0 !important; overflow:hidden !important; }
+html body.wsoft.beta #inlineDetail .ex-go:not(#z){ clip-path:polygon(24% 0,100% 0,100% 100%,0 100%) !important; width:100% !important; height:auto !important; align-self:stretch !important; flex:1 1 auto !important; margin:0 !important; border-radius:0 30px 30px 0 !important; background:linear-gradient(160deg,var(--sf-ac2),var(--sf-ac)) !important; box-shadow:none !important; padding-left:14% !important; }
 </style>
 <style id="progsCss">.prog-mode:has(#progSeg){flex-direction:column !important;align-items:stretch !important;gap:10px !important}#progSeg{width:100% !important;display:flex !important}#progSeg button{flex:1 1 0 !important;white-space:nowrap !important}.prog-mode:has([data-m="tab2"]){flex-direction:column !important;align-items:stretch !important;gap:10px !important}.prog-mode:has([data-m="tab2"]) .pm-seg{width:100% !important;display:flex !important}.prog-mode:has([data-m="tab2"]) .pm-seg button{flex:1 1 0 !important;white-space:nowrap !important}</style>
 <style id="beta2Design">
@@ -5762,7 +5766,7 @@ document.addEventListener('click', function(e){
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="mbkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 09 h 45</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 03/12 · 10 h 05</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>

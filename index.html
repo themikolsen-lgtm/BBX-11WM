@@ -2846,6 +2846,19 @@ body.beta #inlineDetail .rt-run{width:100% !important;display:flex !important;fl
 body.beta #inlineDetail .rt-run .rt-left{font-size:44px !important;line-height:1 !important;position:static !important}
 body.beta #inlineDetail .rt-run .rt-bar{width:86% !important;position:static !important}
 </style>
+<style id="betaMotion">/* ===== Bêta (Workout) : fond rouge / noir en mouvement lent ===== */
+body.beta:not(.wsoft) .phone-shell::after{ content:''; position:absolute; inset:-25%; z-index:0; pointer-events:none;
+  background:radial-gradient(34% 26% at 78% 30%, rgba(225,16,40,.38), rgba(225,16,40,0) 70%),
+             radial-gradient(30% 24% at 18% 62%, rgba(170,0,22,.34), rgba(170,0,22,0) 70%),
+             radial-gradient(26% 20% at 60% 88%, rgba(255,40,70,.22), rgba(255,40,70,0) 70%);
+  filter:blur(18px); will-change:transform; animation:btDrift 22s ease-in-out infinite alternate; }
+body.beta:not(.wsoft) .phone-shell::before{ z-index:0; animation:btPulse 9s ease-in-out infinite alternate; }
+body.beta:not(.wsoft) .screens{ position:relative; z-index:1; background-color:transparent !important;
+  background-image:linear-gradient(rgb(9,1,2) 0px, rgb(9,1,2) 100px, rgba(9,1,2,0) 230px) !important; }
+@keyframes btDrift{ 0%{ transform:translate3d(-5%,-4%,0) scale(1) rotate(0deg); } 50%{ transform:translate3d(6%,5%,0) scale(1.12) rotate(6deg); } 100%{ transform:translate3d(-3%,9%,0) scale(1.05) rotate(-4deg); } }
+@keyframes btPulse{ 0%{ opacity:.75; } 100%{ opacity:1; } }
+@media (prefers-reduced-motion:reduce){ body.beta:not(.wsoft) .phone-shell::after, body.beta:not(.wsoft) .phone-shell::before{ animation:none; } }
+</style>
 <style id="softCss">/* ===== Mode Soft (Workout) : « soft UI » + style iOS. Tout est sous body.wsoft ===== */
 body.wsoft{ --sf-bg:#F6F3F3; --sf-card:#FFFFFF; --sf-ink:#141114; --sf-sub:#8E8487; --sf-ac:#E3213A; --sf-ac2:#FF5468; --sf-soft:#F7E9EB;
   --sf-sh:0 14px 34px -14px rgba(40,10,16,.28),0 2px 8px rgba(40,10,16,.06); }
@@ -5845,7 +5858,7 @@ document.addEventListener('click', function(e){
     <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
     <div class="cm-d" id="mbkMsg"></div></div>
   </details>
-  <div class="cf-ver"><span id="appVer">Version du 03/12 · 20 h 15</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
+  <div class="cf-ver"><span id="appVer">Version du 07/12 · 18 h 50</span><button type="button" onclick="try{location.replace(location.pathname+'?v='+Date.now())}catch(e){location.reload()}">Mettre à jour l’app</button></div>
   <div class="cf-clr"><button type="button" onclick="BBXClear()">🧹 Vider le cache</button><small>Tes données, tes copies de secours, ta connexion et ta sauvegarde en ligne sont conservées.</small></div>
 </div>
 <script>
